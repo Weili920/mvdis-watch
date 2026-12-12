@@ -1,0 +1,7 @@
+out/
+third_party/
+__pycache__/
+*.obj
+*.res
+*.exe
+*.pdb
