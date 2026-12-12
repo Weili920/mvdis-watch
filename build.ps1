@@ -47,7 +47,7 @@ $inc = "$wv2\build\native\include"
 $loader = "$wv2\build\native\x64\WebView2LoaderStatic.lib"
 # /O1 + /GL + /OPT:REF,ICF for size; /MT so users need no VC++ redistributable.
 $cflags = "/nologo /utf-8 /std:c++20 /EHsc /permissive- /W3 /O1 /GL /Gy /MT /DUNICODE /D_UNICODE"
-$libs = "user32.lib gdi32.lib ole32.lib shell32.lib advapi32.lib version.lib dwmapi.lib winhttp.lib winmm.lib"
+$libs = "user32.lib gdi32.lib ole32.lib shell32.lib advapi32.lib dwmapi.lib winhttp.lib winmm.lib"
 # res\app.rc embeds src\ui.html, so a page change needs a rebuild too.
 $cmd = "rc /nologo /fo out\app.res res\app.rc && " +
        "cl $cflags /I`"$inc`" src\main.cpp out\app.res /Fo:out\ /Fe:out\mvdis-watch.exe " +

@@ -39,10 +39,6 @@
   /* ---- side: the settings ---- */
   .side { display: flex; flex-direction: column; gap: 18px; padding: 16px 16px 14px; overflow-y: auto;
           border-right: 1px solid var(--line-soft); }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand svg { width: 30px; height: 30px; flex: none; }
-  .brand h1 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: .02em; }
-  .brand .ver { font-size: 11.5px; color: var(--faint); }
   .sec { display: flex; flex-direction: column; gap: 10px; }
   .sec-title { font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: .08em; }
   .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -194,16 +190,6 @@
 </head>
 <body class="loading">
 <aside class="side">
-  <div class="brand">
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <defs><linearGradient id="g" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#3ccf91"/><stop offset="1" stop-color="#12865c"/></linearGradient></defs>
-      <rect width="100" height="100" rx="23" fill="url(#g)"/>
-      <path d="M19 71C27 68 30 64 30 58V46C30 31 39 24 50 24S70 31 70 46V58C70 64 73 68 81 71Z" fill="#fff"/>
-      <circle cx="50" cy="20.5" r="5" fill="#fff"/><circle cx="50" cy="75.5" r="7.5" fill="#fff"/>
-    </svg>
-    <div><h1>考照名額監控</h1><div class="ver" id="version"></div></div>
-  </div>
-
   <section class="sec">
     <div class="sec-title">考什麼、在哪考</div>
     <div class="field">
@@ -641,7 +627,6 @@ host && host.addEventListener('message', e => {
   const m = e.data;
   if (m.t === 'boot') {
     $('autostart').checked = m.autostart;
-    $('version').textContent = 'v' + m.version;
     if (cfg) return;  // a later boot only reports the autostart setting
     cfg = m.cfg;
     fillForm();

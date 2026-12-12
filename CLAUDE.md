@@ -12,7 +12,7 @@
   - 這種頁面不能用 `localStorage`（會丟 SecurityError，整段腳本停掉、畫面全黑）：要記住的介面偏好放進 settings.txt（例：`wantOnly`）
   - 頁面送設定用 settings.txt 的格式（`settingsText`），C++ 用 `core::LoadSettings` 讀。新增設定要同步改 `Settings`、`SaveSettings`、`LoadSettings`、`SettingsJson` 和頁面的 `fillForm`／`validate`／`settingsText`
   - 照類和監理所清單寫死在頁面（`LICENSES`、`REGIONS`），監理站清單即時向網站查
-- `res/app.rc`：圖示、頁面、版本資訊（`FILEVERSION` 就是頁面顯示的版本）
+- `res/app.rc`：圖示、頁面、版本資訊（版本號只在這裡，介面不顯示）
 - `tools/make-icon.ps1`：產生 `res/app.ico`
 - `tests/fixtures/locations.html`：真實查詢結果頁裁出來的表單＋場次表（2026-12-12，普通重型機車、桃園監理站）
 

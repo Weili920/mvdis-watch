@@ -71,7 +71,7 @@
 ### Page ↔ app messages
 - Page to app (strings): `ready`, `cfg:<settings.txt text>`, `run:1|0`, `check`,
   `stations:<照類>,<監理所>`, `signup:<session key>`, `test`, `autostart:1|0`, `site`, `quit`.
-- App to page (JSON, field `t`): `boot` (settings, autostart, version), `state` (watching, checking,
+- App to page (JSON, field `t`): `boot` (settings, autostart), `state` (watching, checking,
   08:00 window, next check time, each site's rows with `want` and `since`, the log), `stations`
   (a 監理所's 監理站 list or an error), `toast` (a short message).
 - A session key is `<監理所>-<監理站>|<YYYY-MM-DD>|<slot line>` (`core::Key`).

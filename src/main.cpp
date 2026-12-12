@@ -167,21 +167,6 @@ bool SaveData(const wchar_t* name, const void* data, size_t n) {
   return WriteAll(g_dir + L"\\" + name, data, n);
 }
 
-// "1.0.0", from the exe's version resource (res/app.rc).
-std::string AppVersion() {
-  wchar_t exe[MAX_PATH];
-  GetModuleFileNameW(nullptr, exe, MAX_PATH);
-  const DWORD size = GetFileVersionInfoSizeW(exe, nullptr);
-  std::vector<char> buf(size);
-  VS_FIXEDFILEINFO* fi = nullptr;
-  UINT len = 0;
-  if (!size || !GetFileVersionInfoW(exe, 0, size, buf.data()) ||
-      !VerQueryValueW(buf.data(), L"\\", reinterpret_cast<void**>(&fi), &len) || !fi)
-    return "?";
-  return std::to_string(HIWORD(fi->dwFileVersionMS)) + "." + std::to_string(LOWORD(fi->dwFileVersionMS)) + "." +
-         std::to_string(HIWORD(fi->dwFileVersionLS));
-}
-
 // ---------- HTTP (WinHTTP) ----------
 struct Resp {
   DWORD status = 0;  // 0: no answer, see error
@@ -667,7 +652,7 @@ bool SetAutostart(bool on) {
 
 void SendBoot() {
   PostJson("{\"t\":\"boot\",\"cfg\":" + core::SettingsJson(g_cfg) + ",\"autostart\":" + (Autostart() ? "true" : "false") +
-           ",\"version\":\"" + AppVersion() + "\"}");
+           "}");
 }
 
 // Everything the page shows besides the settings.
