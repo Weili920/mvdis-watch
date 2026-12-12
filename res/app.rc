@@ -8,8 +8,7 @@
 // The whole page, UTF-8; main.cpp (kUiResource) shows it with NavigateToString.
 2 RCDATA "../src/ui.html"
 
-// FileDescription is the name Task Manager shows for the process. main.cpp reads FILEVERSION
-// for the version the page shows.
+// FileDescription is the name Task Manager shows for the process.
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION 1,0,0,0
 PRODUCTVERSION 1,0,0,0
