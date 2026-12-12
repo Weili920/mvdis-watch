@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<title>考照名額監控</title>
+<style>
+  :root {
+    --bg: #0e1014;
+    --card: #1e2128;
+    --field: #15181d;
+    --line: #2c3038;
+    --line-soft: #1c1f25;
+    --ink: #e8ebf0;
+    --ink-2: #c3c9d4;
+    --muted: #8a909b;
+    --faint: #626873;
+    --accent: #338ced;
+    --good: #4fbf85;
+    --warn: #e7a224;
+    --bad: #eb6263;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; display: grid; grid-template-columns: 316px minmax(0, 1fr); overflow: hidden;
+    background: var(--bg); color: var(--ink); cursor: default; -webkit-user-select: none; user-select: none;
+    font: 13.5px/1.45 "Segoe UI Variable Text", "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+  }
+  body.loading { visibility: hidden; }
+  button, input, select { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #2c3038; border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: #3a3f49; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---- side: the settings ---- */
+  .side { display: flex; flex-direction: column; gap: 18px; padding: 16px 16px 14px; overflow-y: auto;
+          border-right: 1px solid var(--line-soft); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .brand h1 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: .02em; }
+  .brand .ver { font-size: 11.5px; color: var(--faint); }
+  .sec { display: flex; flex-direction: column; gap: 10px; }
+  .sec-title { font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: .08em; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; color: var(--muted); }
+  .aside { font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+  .field.bad .aside, .aside.bad { color: var(--bad); }
+  .input { display: flex; align-items: center; min-width: 0; background: var(--field);
+           border: 1px solid var(--line); border-radius: 8px; transition: border-color .15s, box-shadow .15s; }
+  .input:hover { border-color: #3a3f49; }
+  .input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(51 140 237 / .18); }
+  .field.bad .input, .input.bad { border-color: var(--bad); }
+  .input input, .input select { flex: 1; width: 0; min-width: 0; padding: 6px 10px; border: 0; outline: 0; background: none;
+                                font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .input input { cursor: text; -webkit-user-select: text; user-select: text; }
+  .input input::placeholder { color: var(--faint); font-size: 12.5px; }
+  .input input[type=date] { cursor: pointer; color-scheme: dark; padding-right: 4px; }
+  .input input[type=date].empty { color: var(--faint); }
+  .input select { -webkit-appearance: none; appearance: none; padding-right: 28px; cursor: pointer;
+                  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a909b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center; }
+  .input select:disabled { color: var(--faint); cursor: default; }
+  select option { background: var(--card); color: var(--ink); }
+  .unit { padding: 0 10px 0 0; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .stations { display: flex; flex-direction: column; gap: 6px; }
+  .stations:empty { display: none; }
+  .station { display: grid; grid-template-columns: minmax(0, 1fr) 22px; align-items: center; gap: 6px;
+             padding: 6px 6px 6px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  .station b { display: block; font-size: 13px; font-weight: 600; }
+  .station span { display: block; font-size: 11.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .x { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--faint);
+       font-size: 16px; line-height: 1; cursor: pointer; }
+  .x:hover { background: #2a2e36; color: var(--ink); }
+
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .days button { padding: 4px 0; border: 1px solid var(--line); border-radius: 7px; background: var(--field); color: var(--muted);
+                 font-size: 12.5px; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+  .days button:hover { color: var(--ink); }
+  .days button.on { background: rgb(51 140 237 / .16); border-color: rgb(51 140 237 / .55); color: #fff; }
+
+  .check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
+  .check > input { position: relative; flex: none; width: 28px; height: 16px; margin: 0; border-radius: 8px;
+                   background: #2c3038; cursor: pointer; transition: background .15s; -webkit-appearance: none; appearance: none; }
+  .check > input::after { content: ''; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%;
+                          background: var(--muted); transition: transform .15s, background .15s; }
+  .check > input:checked { background: var(--accent); }
+  .check > input:checked::after { transform: translateX(12px); background: #fff; }
+  .check .input { flex: none; width: 74px; margin-left: auto; }
+  .check .input input { padding: 3px 0 3px 8px; font-size: 13px; }
+  .check.off .input { opacity: .5; }
+  .check .aside { margin-left: auto; }
+
+  .btn { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink-2);
+         font-size: 12.5px; white-space: nowrap; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+  .btn:hover:not(:disabled) { border-color: #3a3f49; color: var(--ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.primary:hover:not(:disabled) { background: #4a9bf0; border-color: #4a9bf0; color: #fff; }
+  .btn.go { background: var(--good); border-color: var(--good); color: #0b1a12; font-weight: 600; }
+  .btn.go:hover:not(:disabled) { background: #63cb94; border-color: #63cb94; color: #0b1a12; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.small { padding: 3px 11px; font-size: 12px; }
+  .side .btn { align-self: flex-start; }
+
+  .side-foot { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .note { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--faint); }
+  .links { display: flex; gap: 16px; }
+  .link { padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; cursor: pointer; }
+  .link:hover { color: var(--ink); }
+  .label .link { font-size: 11.5px; color: var(--accent); }
+
+  /* ---- main: status, sessions, log ---- */
+  main { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 16px 18px 18px; overflow-y: auto; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+
+  .status { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+  .dot { position: relative; flex: none; width: 12px; height: 12px; margin: 0 4px; border-radius: 50%; background: var(--faint); }
+  .dot.on { background: var(--good); }
+  .dot.on::after { content: ''; position: absolute; inset: -5px; border: 2px solid var(--good); border-radius: 50%;
+                   opacity: 0; animation: ping 1.8s ease-out infinite; }
+  .dot.on.burst { background: var(--warn); }
+  .dot.on.burst::after { border-color: var(--warn); animation-duration: .9s; }
+  @keyframes ping { from { transform: scale(.6); opacity: .7; } to { transform: scale(1.5); opacity: 0; } }
+  .status-text { flex: 1; min-width: 0; }
+  .status-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 650; }
+  .badge { padding: 1px 8px; border-radius: 20px; font-size: 11.5px; font-weight: 600; background: rgb(231 162 36 / .15); color: var(--warn); }
+  .badge.good { background: rgb(79 191 133 / .15); color: var(--good); }
+  .status-sub { margin-top: 2px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .status-actions { display: flex; gap: 8px; }
+  .status-actions .btn { padding: 8px 16px; font-size: 13px; }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+  h2 { margin: 0; font-size: 13.5px; font-weight: 600; }
+  h2 small { margin-left: 8px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+  .seg { display: flex; gap: 2px; padding: 2px; background: var(--field); border: 1px solid var(--line); border-radius: 9px; }
+  .seg button { padding: 3px 12px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 12.5px; cursor: pointer; }
+  .seg button:hover { color: var(--ink); }
+  .seg button.on { background: #2a2e36; color: #fff; box-shadow: inset 0 0 0 1px #3a3f49, 0 1px 3px rgb(0 0 0 / .35); }
+
+  #cards { display: flex; flex-direction: column; gap: 14px; }
+  #cards:empty { display: none; }
+  .st-card { overflow: hidden; }
+  .st-head { display: flex; align-items: baseline; gap: 10px; padding: 11px 16px 10px; border-bottom: 1px solid var(--line-soft); }
+  .st-head b { font-size: 14px; font-weight: 650; white-space: nowrap; }
+  .st-head .addr { flex: 1; min-width: 0; font-size: 12px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st-head .when { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .st-head .when.err { color: var(--bad); white-space: normal; text-align: right; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 8px 16px; border-top: 1px solid var(--line-soft); vertical-align: middle; }
+  tr:first-child td { border-top: 0; }
+  td.date { width: 104px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.date b { font-size: 14px; font-weight: 600; }
+  td.date span { margin-left: 5px; font-size: 12px; color: var(--muted); }
+  td.slot { max-width: 0; }
+  td.slot .s { font-size: 13px; color: var(--ink-2); }
+  td.slot .n { font-size: 11.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  td.seats { width: 80px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.seats .num { font-size: 15px; font-weight: 650; }
+  td.seats .u { margin-left: 2px; font-size: 12px; color: var(--muted); }
+  td.seats .full { font-size: 12.5px; color: var(--faint); }
+  td.act { width: 132px; text-align: right; white-space: nowrap; }
+  td.act .since { display: block; margin-top: 3px; font-size: 11px; color: var(--good); font-variant-numeric: tabular-nums; }
+  tr.want td { background: rgb(79 191 133 / .07); }
+  tr.want td:first-child { box-shadow: inset 3px 0 0 var(--good); }
+  tr.want .num { color: var(--good); }
+  tr.full td.date b, tr.full td.slot .s { color: var(--muted); }
+  .empty { padding: 16px; font-size: 12.5px; color: var(--muted); }
+  .empty small { display: block; margin-top: 2px; font-size: 12px; color: var(--faint); }
+
+  .welcome { padding: 18px 20px; }
+  .welcome ol { margin: 10px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 13px; line-height: 1.9; }
+  .welcome p { margin: 10px 0 0; font-size: 12px; color: var(--faint); }
+
+  .log { padding: 12px 16px; }
+  .log ul { max-height: 240px; margin: 8px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+  .log li { display: grid; grid-template-columns: 7px 118px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 3px 0;
+            font-size: 12.5px; color: var(--ink-2); }
+  .log li i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); transform: translateY(-1px); }
+  .log li i.open { background: var(--good); }
+  .log li i.gone { background: var(--warn); }
+  .log li i.err { background: var(--bad); }
+  .log time { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .log .empty { padding: 8px 0 2px; }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; z-index: 9; max-width: 70%; padding: 8px 16px; transform: translateX(-50%);
+           background: #2a2e36; border: 1px solid #3a3f49; border-radius: 9px; font-size: 12.5px; box-shadow: 0 6px 24px rgb(0 0 0 / .45);
+           animation: rise .2s ease; }
+  @keyframes rise { from { opacity: 0; transform: translate(-50%, 6px); } }
+</style>
+</head>
+<body class="loading">
+<aside class="side">
+  <div class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#3ccf91"/><stop offset="1" stop-color="#12865c"/></linearGradient></defs>
+      <rect width="100" height="100" rx="23" fill="url(#g)"/>
+      <path d="M19 71C27 68 30 64 30 58V46C30 31 39 24 50 24S70 31 70 46V58C70 64 73 68 81 71Z" fill="#fff"/>
+      <circle cx="50" cy="20.5" r="5" fill="#fff"/><circle cx="50" cy="75.5" r="7.5" fill="#fff"/>
+    </svg>
+    <div><h1>考照名額監控</h1><div class="ver" id="version"></div></div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-title">考什麼、在哪考</div>
+    <div class="field">
+      <div class="label">報考照類</div>
+      <div class="input"><select id="license"></select></div>
+    </div>
+    <div class="field">
+      <div class="label">考場 <span class="aside" id="st-aside">最多 5 個</span></div>
+      <div class="stations" id="stations"></div>
+      <div class="pair" id="adder">
+        <div class="input"><select id="lv1"></select></div>
+        <div class="input"><select id="dmv" disabled><option value="">監理站</option></select></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">想要的場次</div>
+    <div class="field" id="f-dates">
+      <div class="label">考試日期 <span class="aside" id="dates-aside">不限</span><button class="link" id="dates-clear" hidden>改回不限</button></div>
+      <div class="pair">
+        <div class="input"><input type="date" id="from" title="最早"></div>
+        <div class="input"><input type="date" id="to" title="最晚"></div>
+      </div>
+    </div>
+    <div class="field" id="f-days">
+      <div class="label">星期 <span class="aside" id="days-aside"></span></div>
+      <div class="days" id="days"></div>
+    </div>
+    <div class="field" id="f-keyword">
+      <div class="label">場次說明要有 <span class="aside">空白＝不限</span></div>
+      <div class="input"><input id="keyword" placeholder="例：上午、初次（多個字用空白隔開）" maxlength="60"></div>
+    </div>
+    <div class="field" id="f-minSeats">
+      <div class="label">至少要有 <span class="aside" id="minSeats-aside"></span></div>
+      <div class="input"><input id="minSeats" inputmode="numeric" maxlength="2"><span class="unit">個名額</span></div>
+    </div>
+    <label class="check"><input type="checkbox" id="weekendOnly"> 只查週末及假日場次</label>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">有名額時</div>
+    <label class="check"><input type="checkbox" id="sound"> 響鈴</label>
+    <label class="check"><input type="checkbox" id="autoOpen"> 自動打開報名頁 <span class="aside">最早的一場</span></label>
+    <div class="field" id="f-webhook">
+      <div class="label">Discord 通知（選填） <span class="aside" id="webhook-aside">貼上 webhook 網址</span></div>
+      <div class="input"><input id="webhook" placeholder="https://discord.com/api/webhooks/…" spellcheck="false"></div>
+    </div>
+    <button class="btn" id="test">測試通知</button>
+  </section>
+
+  <section class="sec">
+    <div class="sec-title">查詢頻率</div>
+    <div class="field" id="f-interval">
+      <div class="label">平常 <span class="aside" id="interval-aside">最少 15 秒</span></div>
+      <div class="input"><span class="unit" style="padding:0 0 0 10px">每</span><input id="interval" inputmode="numeric" maxlength="4"><span class="unit">秒查一次</span></div>
+    </div>
+    <label class="check" id="burst-row"><input type="checkbox" id="burst"> 07:59–08:05 加快
+      <span class="input" id="f-burstInterval"><input id="burstInterval" inputmode="numeric" maxlength="2"><span class="unit">秒</span></span></label>
+    <label class="check"><input type="checkbox" id="awake"> 監控時不讓電腦睡眠</label>
+    <label class="check"><input type="checkbox" id="autostart"> 開機時自動在背景啟動</label>
+  </section>
+
+  <div class="side-foot">
+    <p class="note">只查詢、不會替你報名。有名額時會打開那一場的報名頁，身分資料和驗證碼由你自己填寫送出。關掉視窗會縮到系統匣繼續監控。</p>
+    <div class="links"><button class="link" id="site">前往監理服務網</button><button class="link" id="quit">結束程式</button></div>
+  </div>
+</aside>
+
+<main>
+  <div class="card status">
+    <div class="dot" id="dot"></div>
+    <div class="status-text">
+      <div class="status-title"><span id="st-title"></span><span class="badge" id="st-badge" hidden></span></div>
+      <div class="status-sub" id="st-sub1"></div>
+      <div class="status-sub" id="st-sub2"></div>
+    </div>
+    <div class="status-actions">
+      <button class="btn" id="check">立即查詢</button>
+      <button class="btn primary" id="run">開始監控</button>
+    </div>
+  </div>
+
+  <div class="card welcome" id="welcome" hidden>
+    <h2>三個步驟開始</h2>
+    <ol>
+      <li>在左邊選報考照類，再選監理所和監理站，把要考的考場加進來。</li>
+      <li>設定想要的日期、星期和場次（例如只要上午場）。</li>
+      <li>按「開始監控」。有名額時會響鈴、跳通知，並打開那一場的報名頁。</li>
+    </ol>
+    <p>每天 08:00 會開放新一天的場次，這段時間會自動加快查詢。關掉視窗後程式會在系統匣繼續監控。</p>
+  </div>
+
+  <div class="bar" id="sessions-bar" hidden>
+    <h2>場次<small id="summary"></small></h2>
+    <div class="seg" id="view"><button data-v="all">全部場次</button><button data-v="want">只看符合的</button></div>
+  </div>
+  <div id="cards"></div>
+
+  <div class="card log">
+    <h2>動態</h2>
+    <ul id="log"></ul>
+  </div>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+'use strict';
+// A script error should leave a page to look at, not a blank window.
+window.addEventListener('error', () => document.body.classList.remove('loading'));
+const LICENSES = [['3', '普通重型機車'], ['5', '普通輕型機車（50cc 以下）'], ['A', '普通小型車'], ['B', '職業小型車'],
+  ['C', '普通大貨車'], ['D', '職業大貨車'], ['E', '普通大客車'], ['F', '職業大客車'], ['G', '普通聯結車'], ['H', '職業聯結車']];
+const REGIONS = [['20', '臺北市區監理所（含金門馬祖）'], ['40', '臺北區監理所（北宜花）'], ['50', '新竹區監理所（桃竹苗）'],
+  ['60', '臺中區監理所（中彰投）'], ['70', '嘉義區監理所（雲嘉南）'], ['30', '高雄市區監理所'], ['80', '高雄區監理所（高屏澎東）']];
+const WD = ['一', '二', '三', '四', '五', '六', '日'];
+const MAX_STATIONS = 5;
+const WEBHOOK = /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\S+$/;
+
+const $ = id => document.getElementById(id);
+const host = window.chrome && window.chrome.webview;
+const send = m => host && host.postMessage(m);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const hms = t => { const d = new Date(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
+const stamp = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${hms(t)}`; };
+
+let cfg = null;      // the settings as last sent (or as the app gave them)
+let state = null;    // the app's latest 'state' message
+let stations = [];   // the form's station list
+let days = '0123456';
+let view = 'all';   // or 'want': only the wanted sessions (kept in the settings: no localStorage in this page)
+const dmvLists = {}; // 'license,lv1' -> [[value, text]]
+let askedFirstCheck = false;
+
+// "桃園監理站(桃園市介壽路416號)" -> ['桃園監理站', '桃園市介壽路416號']
+function splitName(name) {
+  const m = /^(.*?)[(（](.*)[)）]\s*$/.exec(name);
+  return m ? [m[1], m[2]] : [name, ''];
+}
+
+// ---------- settings form ----------
+function fillForm() {
+  $('license').innerHTML = LICENSES.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('');
+  $('lv1').innerHTML = '<option value="">監理所</option>' + REGIONS.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('');
+  $('days').innerHTML = WD.map((w, i) => `<button data-d="${i}">${w}</button>`).join('');
+  $('license').value = cfg.license;
+  stations = cfg.stations.map(s => ({...s}));
+  days = cfg.weekdays;
+  $('from').value = cfg.from;
+  $('to').value = cfg.to;
+  $('keyword').value = cfg.keyword;
+  $('minSeats').value = cfg.minSeats;
+  $('weekendOnly').checked = cfg.weekendOnly;
+  $('sound').checked = cfg.sound;
+  $('autoOpen').checked = cfg.autoOpen;
+  $('webhook').value = cfg.webhook;
+  $('interval').value = cfg.interval;
+  $('burst').checked = cfg.burst;
+  $('burstInterval').value = cfg.burstInterval;
+  $('awake').checked = cfg.awake;
+  view = cfg.wantOnly ? 'want' : 'all';
+  renderStationList();
+  renderDays();
+  validate();
+}
+
+function renderStationList() {
+  $('stations').innerHTML = stations.map((s, i) => {
+    const [name, addr] = splitName(s.name);
+    return `<div class="station"><div><b>${esc(name)}</b><span title="${esc(addr)}">${esc(addr)}</span></div>` +
+      `<button class="x" data-i="${i}" title="移除">×</button></div>`;
+  }).join('');
+  const full = stations.length >= MAX_STATIONS;
+  $('adder').hidden = full;
+  $('st-aside').textContent = full ? '已達 5 個上限' : stations.length ? `已選 ${stations.length} 個` : '最多 5 個';
+  fillDmv();
+}
+
+function renderDays() {
+  for (const b of $('days').children) b.classList.toggle('on', days.includes(b.dataset.d));
+}
+
+// The stations of the chosen 監理所, without those already in the list.
+function fillDmv() {
+  const sel = $('dmv'), lv1 = $('lv1').value;
+  const list = lv1 && dmvLists[$('license').value + ',' + lv1];
+  if (!lv1 || !list) {
+    sel.innerHTML = `<option value="">${lv1 ? '讀取中…' : '監理站'}</option>`;
+    sel.disabled = true;
+    return;
+  }
+  const left = list.filter(([v]) => !stations.some(s => s.lv1 === lv1 && s.dmv === v));
+  sel.innerHTML = `<option value="">${left.length ? '選擇監理站' : '都加入了'}</option>` +
+    left.map(([v, t]) => `<option value="${esc(v)}">${esc(splitName(t)[0])}</option>`).join('');
+  sel.disabled = !left.length;
+}
+
+function loadDmv() {
+  const lv1 = $('lv1').value, key = $('license').value + ',' + lv1;
+  fillDmv();
+  if (lv1 && !dmvLists[key]) send('stations:' + key);
+}
+
+function setBad(id, bad, text) {
+  $('f-' + id).classList.toggle('bad', !!bad);
+  const aside = $(id + '-aside');
+  if (aside) aside.textContent = text;
+}
+
+function intIn(id, lo, hi) {
+  const v = $(id).value.trim();
+  return /^\d+$/.test(v) && +v >= lo && +v <= hi ? +v : null;
+}
+
+// Marks the bad fields; returns the settings, or null while any field is bad.
+function validate() {
+  let ok = true;
+  const from = $('from').value, to = $('to').value;
+  const datesBad = from && to && from > to;
+  setBad('dates', datesBad, datesBad ? '最早日期晚於最晚日期' : from || to ? '' : '不限');
+  $('dates-clear').hidden = !(from || to);
+  $('from').classList.toggle('empty', !from);
+  $('to').classList.toggle('empty', !to);
+  ok &&= !datesBad;
+
+  setBad('days', !days, days ? (days.length === 7 ? '每天' : '') : '至少選一天');
+  ok &&= !!days;
+
+  const minSeats = intIn('minSeats', 1, 99);
+  setBad('minSeats', minSeats === null, minSeats === null ? '1–99' : '');
+  ok &&= minSeats !== null;
+
+  const webhook = $('webhook').value.trim();
+  const hookBad = webhook && !WEBHOOK.test(webhook);
+  setBad('webhook', hookBad, hookBad ? '不是 Discord webhook 網址' : webhook ? '已設定' : '貼上 webhook 網址');
+  ok &&= !hookBad;
+
+  const interval = intIn('interval', 15, 3600);
+  setBad('interval', interval === null, interval === null ? '15–3600 秒' : '最少 15 秒');
+  ok &&= interval !== null;
+
+  const burstInterval = intIn('burstInterval', 3, 60);
+  $('f-burstInterval').classList.toggle('bad', burstInterval === null);
+  $('burst-row').classList.toggle('off', !$('burst').checked);
+  ok &&= burstInterval !== null;
+
+  if (!ok) return null;
+  return {
+    license: $('license').value, stations, from, to, weekdays: days, keyword: $('keyword').value.trim(), minSeats,
+    weekendOnly: $('weekendOnly').checked, interval, burst: $('burst').checked, burstInterval,
+    sound: $('sound').checked, autoOpen: $('autoOpen').checked, awake: $('awake').checked, webhook, wantOnly: view === 'want',
+  };
+}
+
+// The settings in the app's settings.txt form (src/core.h, SaveSettings).
+function settingsText(c) {
+  const one = v => String(v).replace(/[\r\n]+/g, ' ');
+  const b = v => v ? 1 : 0;
+  return [`license=${c.license}`, ...c.stations.map(s => `station=${s.lv1},${s.dmv},${one(s.name)}`),
+    `from=${c.from}`, `to=${c.to}`, `weekdays=${c.weekdays}`, `keyword=${one(c.keyword)}`, `minSeats=${c.minSeats}`,
+    `weekendOnly=${b(c.weekendOnly)}`, `interval=${c.interval}`, `burst=${b(c.burst)}`, `burstInterval=${c.burstInterval}`,
+    `sound=${b(c.sound)}`, `autoOpen=${b(c.autoOpen)}`, `awake=${b(c.awake)}`, `webhook=${one(c.webhook)}`,
+    `wantOnly=${b(c.wantOnly)}`].join('\n');
+}
+
+let sendTimer = 0;
+// Sends the settings when they are all valid: at once, or after typing pauses.
+function changed(now) {
+  clearTimeout(sendTimer);
+  const go = () => {
+    const c = validate();
+    if (!c) return;
+    const text = settingsText(c);
+    if (cfg && text === settingsText(cfg)) return;
+    cfg = {...c, stations: c.stations.map(s => ({...s}))};
+    send('cfg:' + text);
+    render();
+  };
+  if (now) go(); else { validate(); sendTimer = setTimeout(go, 400); }
+}
+
+// ---------- status, sessions, log ----------
+function render() {
+  if (!cfg || !state) return;
+  renderStatus();
+  renderSessions();
+  renderLog();
+}
+
+function lastCheck() {
+  return Math.max(0, ...state.stations.map(s => s.time));
+}
+
+function statusLine2() {
+  if (!stations.length) return '';
+  const parts = [];
+  const last = lastCheck();
+  if (last) parts.push('上次查詢 ' + hms(last));
+  if (state.checking) parts.push('查詢中…');
+  else if (state.running && state.next) parts.push(`下次 ${Math.max(0, Math.ceil((state.next - Date.now()) / 1000))} 秒後`);
+  return parts.join(' · ');
+}
+
+function renderStatus() {
+  const has = stations.length > 0, on = state.running;
+  $('dot').className = 'dot' + (on ? ' on' : '') + (on && state.burst ? ' burst' : '');
+  $('st-title').textContent = !has ? '還沒有考場' : on ? '監控中' : '已暫停';
+  $('st-badge').hidden = !(on && state.burst);
+  $('st-badge').textContent = '08:00 加快中';
+  $('st-sub1').textContent = !has ? '先在左邊加入要監控的考場' : on
+    ? `每 ${cfg.interval} 秒查一次` + (cfg.burst ? `，07:59–08:05 每 ${cfg.burstInterval} 秒` : '') + '。有名額會響鈴並跳出通知'
+    : '按「開始監控」，有名額就通知你。關掉視窗也會在系統匣繼續';
+  $('st-sub2').textContent = statusLine2();
+  const run = $('run');
+  run.textContent = on ? '暫停監控' : '開始監控';
+  run.className = on ? 'btn' : 'btn primary';
+  run.disabled = !has;
+  $('check').disabled = !has || state.checking;
+  $('welcome').hidden = has;
+  $('sessions-bar').hidden = !has;
+}
+
+function renderSessions() {
+  for (const b of $('view').children) b.classList.toggle('on', b.dataset.v === view);
+  let wanted = 0;
+  const cards = state.stations.map(s => {
+    const [name, addr] = splitName(s.name);
+    const want = s.rows.filter(r => r.want).length;
+    wanted += want;
+    const when = !s.checked ? `<span class="when">${state.checking ? '查詢中…' : '尚未查詢'}</span>`
+      : s.ok ? `<span class="when">${hms(s.time)} 更新</span>`
+      : `<span class="when err">${hms(s.time)} 查詢失敗：${esc(s.error)}</span>`;
+    const rows = s.rows.filter(r => view === 'all' || r.want);
+    let body;
+    if (!s.checked) {
+      body = '';
+    } else if (!s.ok && !s.rows.length) {
+      body = '<div class="empty">還沒查到這個考場的場次，下一輪會自動重試</div>';
+    } else if (!rows.length) {
+      const full = s.rows.filter(r => r.seats < 0).length;
+      body = `<div class="empty">${s.rows.length ? '目前沒有符合條件、又有名額的場次' : '這個考場目前沒有可報名的場次'}` +
+        (s.rows.length ? `<small>共 ${s.rows.length} 場：${full} 場額滿，${s.rows.length - full} 場有名額但不符合條件</small>` : '') + '</div>';
+    } else {
+      body = '<table>' + rows.map(r => {
+        const [y, m, d] = r.date.split('-').map(Number);
+        const seats = r.seats >= 0 ? `<span class="num">${r.seats}</span><span class="u">名</span>` : '<span class="full">額滿</span>';
+        const act = r.seats > 0
+          ? `<button class="btn small${r.want ? ' go' : ''}" data-key="${esc(r.key)}">報名</button>` +
+            (r.want && r.since ? `<span class="since">${hms(r.since)} 發現</span>` : '')
+          : '';
+        return `<tr class="${r.want ? 'want' : ''}${r.seats < 0 ? ' full' : ''}">` +
+          `<td class="date"><b>${m}/${d}</b><span>週${WD[r.wd]}</span></td>` +
+          `<td class="slot"><div class="s">${esc(r.slot.replace(/,\s*/g, ' · '))}</div>` +
+          (r.note ? `<div class="n" title="${esc(r.note)}">${esc(r.note)}</div>` : '') + '</td>' +
+          `<td class="seats">${seats}</td><td class="act">${act}</td></tr>`;
+      }).join('') + '</table>';
+    }
+    return `<div class="card st-card"><div class="st-head"><b>${esc(name)}</b><span class="addr">${esc(addr)}</span>${when}</div>${body}</div>`;
+  });
+  $('cards').innerHTML = cards.join('');
+  $('summary').textContent = state.stations.some(s => s.checked) ? (wanted ? `符合條件、有名額的有 ${wanted} 場` : '目前沒有符合條件、又有名額的場次') : '';
+}
+
+function renderLog() {
+  $('log').innerHTML = state.log.length
+    ? state.log.map(l => `<li><i class="${l.k}"></i><time>${stamp(l.t)}</time><span>${esc(l.text)}</span></li>`).join('')
+    : '<li class="empty" style="display:block">還沒有動態。開始監控後，名額釋出和被訂完的時間都會記在這裡。</li>';
+}
+
+let toastTimer = 0;
+function toast(text) {
+  const t = $('toast');
+  t.textContent = text;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2800);
+}
+
+// ---------- events ----------
+$('license').addEventListener('change', () => { loadDmv(); changed(true); });
+$('lv1').addEventListener('change', loadDmv);
+$('dmv').addEventListener('change', e => {
+  const sel = e.target;
+  if (!sel.value || stations.length >= MAX_STATIONS) return;
+  const list = dmvLists[$('license').value + ',' + $('lv1').value] || [];
+  const full = list.find(([v]) => v === sel.value);
+  stations.push({lv1: $('lv1').value, dmv: sel.value, name: full ? full[1] : sel.selectedOptions[0].textContent});
+  renderStationList();
+  changed(true);
+});
+$('stations').addEventListener('click', e => {
+  const b = e.target.closest('.x');
+  if (!b) return;
+  stations.splice(+b.dataset.i, 1);
+  renderStationList();
+  changed(true);
+});
+$('days').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset.d;
+  days = days.includes(d) ? days.replace(d, '') : [...days + d].sort().join('');
+  renderDays();
+  changed(true);
+});
+$('dates-clear').addEventListener('click', () => { $('from').value = ''; $('to').value = ''; changed(true); });
+for (const id of ['from', 'to', 'weekendOnly', 'sound', 'autoOpen', 'burst', 'awake'])
+  $(id).addEventListener('change', () => changed(true));
+for (const id of ['keyword', 'minSeats', 'webhook', 'interval', 'burstInterval'])
+  $(id).addEventListener('input', () => changed(false));
+$('autostart').addEventListener('change', e => send('autostart:' + (e.target.checked ? 1 : 0)));
+$('test').addEventListener('click', () => send('test'));
+$('site').addEventListener('click', () => send('site'));
+$('quit').addEventListener('click', () => send('quit'));
+$('run').addEventListener('click', () => {
+  changed(true);  // anything still being typed goes first
+  send('run:' + (state.running ? 0 : 1));
+});
+$('check').addEventListener('click', () => { changed(true); send('check'); });
+$('view').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  view = b.dataset.v;
+  renderSessions();
+  changed(true);
+});
+$('cards').addEventListener('click', e => {
+  const b = e.target.closest('[data-key]');
+  if (b) send('signup:' + b.dataset.key);
+});
+setInterval(() => { if (state && cfg) $('st-sub2').textContent = statusLine2(); }, 1000);
+
+host && host.addEventListener('message', e => {
+  const m = e.data;
+  if (m.t === 'boot') {
+    $('autostart').checked = m.autostart;
+    $('version').textContent = 'v' + m.version;
+    if (cfg) return;  // a later boot only reports the autostart setting
+    cfg = m.cfg;
+    fillForm();
+    document.body.classList.remove('loading');
+    render();
+  } else if (m.t === 'state') {
+    state = m;
+    render();
+    // Not watching and nothing checked yet: check once, so the sessions show.
+    if (!askedFirstCheck && cfg && cfg.stations.length && !m.running && !m.checking && !m.stations.some(s => s.checked)) {
+      askedFirstCheck = true;
+      send('check');
+    }
+  } else if (m.t === 'stations') {
+    if (m.error) {
+      toast('讀不到監理站清單：' + m.error);
+      if (m.license === $('license').value && m.lv1 === $('lv1').value) { $('lv1').value = ''; fillDmv(); }
+      return;
+    }
+    dmvLists[m.license + ',' + m.lv1] = m.list;
+    fillDmv();
+  } else if (m.t === 'toast') {
+    toast(m.text);
+  }
+});
+send('ready');
+</script>
+</body>
+</html>

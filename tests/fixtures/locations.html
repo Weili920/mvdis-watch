@@ -1,0 +1,1015 @@
+<!-- Cut from https://www.mvdis.gov.tw/m3-emv-trn/exm/locations (method=query, license 3, 50/52), 2026-12-12. -->
+<form id="form1" action="/m3-emv-trn/exm/locations#anchor" method="post" autocomplete="off">
+
+			
+			<input type="hidden" id="method" name="method" value="" />
+			<input id="secDateStr" name="secDateStr" type="hidden" value=""/>
+			<input id="secId" name="secId" type="hidden" value=""/>
+			<input id="divId" name="divId" type="hidden" value=""/>
+
+			<table width="100%" border="0" cellspacing="0" cellpadding="0"
+				class="form_table2">
+				<tbody>
+					<tr>
+						<th align="right" width="30%">報考照類 Type of Test：</th>
+						<td align="left"><select id="licenseTypeCode" name="licenseTypeCode" class="sel_std" onchange="trnTableClear();">
+								<option value=""></option>
+								<option value="5">普通輕型機車 (50cc 以下)</option><option value="3" selected="selected">普通重型機車</option><option value="A">普通小型車</option><option value="B">職業小型車</option><option value="C">普通大貨車</option><option value="D">職業大貨車</option><option value="E">普通大客車</option><option value="F">職業大客車</option><option value="G">普通聯結車</option><option value="H">職業聯結車</option>
+							</select> 
+						</td>
+					</tr>
+					<tr>
+						<th align="right">預計考試日期 Date of Test：</th>
+						<td align="left"><input id="expectExamDateStr" name="expectExamDateStr" class="ipt_std form_tiny" type="text" value="1151215"/>  <br /> <span
+							class="note">例：民國78年7月2日，請填0780702</span> <br /> <input id="onlyWeekend1" name="onlyWeekend" onchange="trnTableClear();" type="checkbox" value="true"/><input type="hidden" name="_onlyWeekend" value="on"/> 僅查周末及假日場次
+							Test on Holiday</td>
+					</tr>
+					<tr>
+						<th align="right">考試地點 Place of Test：</th>
+						<td align="left">
+							<select id="dmvNoLv1" name="dmvNoLv1" class="sel_std" onchange="dmvOnChange();">
+								<option value=""></option>
+								
+									
+										
+											<option value="20">臺北市區監理所（含金門馬祖）</option>
+										
+										
+										
+										
+										
+										
+										
+									
+								
+									
+										
+										
+											<option value="40">臺北區監理所（北宜花）</option>
+										
+										
+										
+										
+										
+										
+									
+								
+									
+										
+										
+										
+											<option value="50" selected="selected">新竹區監理所（桃竹苗）</option>
+										
+										
+										
+										
+										
+									
+								
+									
+										
+										
+										
+										
+											<option value="60">臺中區監理所（中彰投）</option>
+										
+										
+										
+										
+									
+								
+									
+										
+										
+										
+										
+										
+											<option value="70">嘉義區監理所（雲嘉南）</option>
+										
+										
+										
+									
+								
+									
+										
+										
+										
+										
+										
+										
+										
+											<option value="30">高雄市區監理所</option>
+										
+									
+								
+									
+										
+										
+										
+										
+										
+										
+											<option value="80">高雄區監理所（高屏澎東）</option>
+										
+										
+									
+								
+								
+							</select> 
+							<select id="dmvNo" name="dmvNo" class="sel_std" onchange="trnTableClear();">
+								<option value=""></option>
+								
+								
+									<option value="50">新竹區監理所(新竹縣新埔鎮文德路三段58號)</option>
+								
+									<option value="51">新竹市監理站(新竹市自由路10號)</option>
+								
+									<option value="52" selected="selected">桃園監理站(桃園市介壽路416號)</option>
+								
+									<option value="53">中壢監理站(桃園縣中壢市延平路394號)</option>
+								
+									<option value="54">苗栗監理站(苗栗市福麗里福麗98號)</option>
+								
+							</select> 
+							
+								
+							
+							
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<div align="center">
+				<a href="#anchor" class="std_btn" onclick="query();"> <img
+					src="/m3/images/btn_icon_search.gif"
+					align="absmiddle" border="0" name="imgSearchIcon" /> 查詢場次 Search
+				</a>
+			</div>
+
+		</form>
+
+		<table width="100%" id="trnTable" class="tb_list_std gap_b2 gap_t">
+			<thead>
+				<tr>
+					<th>考試日期 (星期) Date of Test</th>
+					<th>場次組別說明 Desc.</th>
+					<th>可報名人數 Number</th>
+					<th>功能 function</th>
+				</tr>
+			</thead>
+			<tbody>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月15日 (星期二)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月16日 (星期三)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月16日 (星期三)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月17日 (星期四)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月18日 (星期五)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月18日 (星期五)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月21日 (星期一)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月21日 (星期一)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月22日 (星期二)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月23日 (星期三)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月23日 (星期三)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月24日 (星期四)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月28日 (星期一)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月28日 (星期一)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月29日 (星期二)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月30日 (星期三)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月30日 (星期三)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							115年12月31日 (星期四)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，10:30筆試，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月4日 (星期一)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，筆試10:30，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月4日 (星期一)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月5日 (星期二)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，筆試10:30，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月6日 (星期三)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，筆試10:30，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月6日 (星期三)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月7日 (星期四)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，筆試10:30，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月8日 (星期五)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，筆試10:30，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月8日 (星期五)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月11日 (星期一)
+						</td>
+						<td class="align_c">
+							 
+							
+							上午場次, 組別 12
+							<br>
+							<font color="red"><font size=5>本場次僅供初次報考者預約</font></font><br>請先完成考照體檢，於當日08:30前報到繳費，筆試10:30，及格後路考。
+						</td>
+						<td class="align_c">
+							
+								
+								
+									19
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+									<a href="#" class="std_btn"
+												onclick="preAdd('2027-01-11', '1', '12')">
+												報名 SignUp</a>
+								
+							
+						</td>
+					</tr>
+				
+					
+					
+					<tr>
+						<td class="align_c">
+							116年1月11日 (星期一)
+						</td>
+						<td class="align_c">
+							 
+							
+							下午場次, 組別 12
+							<br>
+							<font color="blue"><font size=5>本場次僅供重考生、持輕機駕照者預約</font></font><br>當日13:00-13:30報到繳費，筆試13:30、路試14:00
+						</td>
+						<td class="align_c">
+							
+								
+									額滿
+								
+								
+							
+						</td>
+						<td class="align_c">
+							
+								
+								
+								
+							
+						</td>
+					</tr>
+				
+			</tbody>
+		</table>
+
+	</div>
+</div>
+
+
+<div class="cont90" id="m3_note"></div>
+<input type="hidden" id="exception" name="exception"
+	value="" />

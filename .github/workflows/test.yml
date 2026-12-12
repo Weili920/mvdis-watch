@@ -1,0 +1,10 @@
+# Runs the tests of src/core.h (parsing a saved MVDIS page, settings, filters) on every push and
+# pull request.
+name: test
+on: [push, pull_request]
+jobs:
+  core:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: powershell -ExecutionPolicy Bypass -File build.ps1 -Test
