@@ -1,5 +1,6 @@
 #pragma code_page(65001)
 #include <winver.h>
+#include "../src/version.h"
 
 // Icon ID 1: the first icon group is what Explorer shows for the exe; main.cpp loads it for the
 // window, the tray and the notifications. Made by tools\make-icon.ps1.
@@ -10,8 +11,8 @@
 
 // FileDescription is the name Task Manager shows for the process.
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION APP_VERSION_NUM
+PRODUCTVERSION APP_VERSION_NUM
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -20,9 +21,9 @@ BEGIN
     BLOCK "040404B0"
     BEGIN
       VALUE "FileDescription", "考照名額監控"
-      VALUE "FileVersion", "1.0.0"
+      VALUE "FileVersion", APP_VERSION
       VALUE "ProductName", "考照名額監控"
-      VALUE "ProductVersion", "1.0.0"
+      VALUE "ProductVersion", APP_VERSION
       VALUE "OriginalFilename", "mvdis-watch.exe"
     END
   END
