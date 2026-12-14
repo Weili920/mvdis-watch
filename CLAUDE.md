@@ -1,6 +1,6 @@
 # 考照名額監控（mvdis-watch）
 
-監控監理服務網考照場次、有名額就通知的 Windows 小工具：C++ Win32 + WebView2，介面寫在 HTML。目標是 exe 小、背景常駐省資源、好用；做法沿用 `e:\Projects\Interest-Calculator` 和 `e:\Projects\valorant-store`。功能與規則見 [docs/PLAN.md](docs/PLAN.md)。
+監控監理服務網考照場次、有名額就通知的 Windows 小工具：C++ Win32 + WebView2，介面寫在 HTML。目標是 exe 小、背景常駐省資源、好用；做法沿用 `..\Interest-Calculator` 和 `..\valorant-store`。功能與規則見 [docs/PLAN.md](docs/PLAN.md)。
 
 ## 結構
 - `src/core.h`：純邏輯，不呼叫 Windows API：解析網站頁面（場次表、select 選項）、settings.txt 讀寫、場次是否符合條件、查詢節奏、輸出給頁面的 JSON、報名跳轉頁。`tests/core_test.cpp` 測這裡，能放這裡的邏輯就放這裡
